@@ -15,6 +15,32 @@ body {
     auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+#product,
+#benefits,
+#app-showcase,
+#modules,
+#pricing,
+#demo {
+  scroll-margin-top: 120px;
+}
+
+@media screen and (max-width: 767px) {
+  #product,
+  #benefits,
+  #app-showcase,
+  #modules,
+  #pricing,
+  #demo {
+    scroll-margin-top: 100px;
+  }
+}
+
 a,
 button {
   cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b212e6b71494aa67ff_cursor-pointer%402x.svg")
@@ -22,7 +48,7 @@ button {
     pointer;
 }
 
-/* Site header — Figma frame 101 (2573:9530) */
+/* Site header — меню Figma 2904:10149 */
 .site-header {
   position: fixed;
   top: 0;
@@ -46,24 +72,36 @@ button {
 
 .site-nav {
   display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  max-width: 462px;
-  border: 2px solid rgba(26, 28, 38, 0.05);
-  border-radius: 8px;
+  align-items: stretch;
+  flex-shrink: 1;
+  min-width: 0;
+  border: 1px solid rgba(26, 28, 38, 0.05);
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.8);
   box-shadow: 0 0 34px rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.site-nav__brand-wrap {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  flex-shrink: 0;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
 .site-nav__brand {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  margin: 4px;
-  padding: 11px 22px;
+  box-sizing: border-box;
+  width: 76px;
+  min-height: 38px;
+  padding: 4px;
+  margin: 0;
   border-radius: 8px;
   background: #000;
   color: #fff;
@@ -75,16 +113,29 @@ button {
   white-space: nowrap;
 }
 
+.site-nav__brand:hover {
+  color: #fff;
+}
+
 .site-nav__links {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   flex-wrap: wrap;
-  padding: 8px 12px 8px 0;
+  gap: 4px;
+  padding: 4px;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 38px;
   padding: 8px 12px;
-  border-radius: 2px;
+  border-radius: 8px;
   color: rgba(26, 28, 38, 0.6);
   font-family: Inter, Arial, sans-serif;
   font-size: 12px;
@@ -92,11 +143,17 @@ button {
   line-height: 16px;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .site-nav__link:hover {
+  background-color: rgba(26, 28, 38, 0.05);
   color: #1a1c26;
+}
+
+.site-nav__link:focus-visible {
+  outline: 2px solid rgba(26, 28, 38, 0.35);
+  outline-offset: 2px;
 }
 
 .site-header__cta {
@@ -118,6 +175,14 @@ button {
   transition: background-color 0.2s ease;
 }
 
+button.site-header__cta {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  margin: 0;
+}
+
 .site-header__cta:hover {
   background: rgba(255, 255, 255, 0.92);
 }
@@ -129,16 +194,15 @@ button {
   }
 
   .site-nav {
-    max-width: 100%;
     flex: 1 1 auto;
   }
 
   .site-nav__links {
-    padding-right: 4px;
+    justify-content: flex-start;
   }
 
   .site-nav__link {
-    padding: 8px 8px;
+    padding: 8px 10px;
   }
 }
 
@@ -151,12 +215,15 @@ button {
   .site-nav {
     flex-direction: column;
     align-items: stretch;
-    max-width: none;
+  }
+
+  .site-nav__brand-wrap {
+    justify-content: center;
   }
 
   .site-nav__links {
     justify-content: center;
-    padding: 0 8px 8px;
+    padding: 4px 4px 8px;
   }
 
   .site-header__cta {
@@ -188,6 +255,12 @@ button {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+@supports (width: 1dvw) {
+  .cookie-banner {
+    max-width: min(866px, calc(100dvw - 106px));
+  }
 }
 
 .cookie-banner__inner {
@@ -287,6 +360,14 @@ button {
     right: 20px;
     bottom: 20px;
     max-width: calc(100vw - 40px);
+  }
+}
+
+@supports (width: 1dvw) {
+  @media screen and (max-width: 991px) {
+    .cookie-banner {
+      max-width: calc(100dvw - 40px);
+    }
   }
 }
 
@@ -746,7 +827,7 @@ main:has(.willem-header.is--loading) {
   margin: 0;
   flex: 1;
   font-family: Inter, Arial, sans-serif;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 4em;
   line-height: 1;
   text-transform: uppercase;
@@ -763,53 +844,75 @@ main:has(.willem-header.is--loading) {
 .benefits__nav {
   display: flex;
   flex-shrink: 0;
+  align-items: center;
+  gap: 0;
 }
 
+/* Стрелки — макет Figma 2573:9085 (Button_Default 80×80, padding 14px, radius 12px, иконка 48px) */
 .benefits__nav-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 5em;
-  height: 5em;
-  padding: 0.875em;
+  box-sizing: border-box;
+  width: 80px;
+  height: 80px;
+  padding: 14px;
   border: none;
-  border-radius: 0.75em;
+  border-radius: 12px;
   background: transparent;
   cursor: pointer;
 }
 
-.benefits__nav-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
+.benefits__nav-btn:hover {
+  background: rgba(26, 28, 38, 0.06);
+}
+
+.benefits__nav-btn:focus-visible {
+  outline: 2px solid #0c8ce9;
+  outline-offset: 2px;
 }
 
 .benefits__nav-btn img {
   display: block;
-  width: 3em;
-  height: 3em;
+  width: 48px;
+  height: 48px;
 }
 
 .benefits__scroller {
   overflow-x: auto;
   overflow-y: hidden;
   width: 100%;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.benefits__scroller:focus-visible {
+  outline: 2px solid #0c8ce9;
+  outline-offset: 4px;
 }
 
 .benefits__scroller::-webkit-scrollbar {
   display: none;
 }
 
+.benefits__marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
+}
+
 .benefits__track {
   display: flex;
   align-items: stretch;
+  flex-shrink: 0;
   gap: 0.5em;
   width: max-content;
   height: 46.875em;
   padding: 0 3.125em;
+  box-sizing: border-box;
 }
 
 .benefits__card {
@@ -817,7 +920,6 @@ main:has(.willem-header.is--loading) {
   width: 37.5em;
   height: 100%;
   overflow: hidden;
-  scroll-snap-align: start;
   box-sizing: border-box;
 }
 
@@ -922,6 +1024,17 @@ main:has(.willem-header.is--loading) {
     font-size: 2.75em;
   }
 
+  .benefits__nav-btn {
+    width: 64px;
+    height: 64px;
+    padding: 11px;
+  }
+
+  .benefits__nav-btn img {
+    width: 40px;
+    height: 40px;
+  }
+
   .benefits__track {
     height: 28em;
     padding: 0 2em;
@@ -950,8 +1063,14 @@ main:has(.willem-header.is--loading) {
   }
 
   .benefits__nav-btn {
-    width: 3.5em;
-    height: 3.5em;
+    width: 56px;
+    height: 56px;
+    padding: 10px;
+  }
+
+  .benefits__nav-btn img {
+    width: 36px;
+    height: 36px;
   }
 
   .benefits__track {
@@ -1554,6 +1673,17 @@ main:has(.willem-header.is--loading) {
   opacity: 0.92;
 }
 
+button.cta-card {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  margin: 0;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+}
+
 .cta-card--dark {
   background-color: #000;
   color: #fff;
@@ -1666,6 +1796,161 @@ main:has(.willem-header.is--loading) {
   .cta-card__title {
     font-size: 22px;
   }
+}
+
+/* Demo modal — Figma 2901:10032 (структура из MCP) */
+.demo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.demo-modal[hidden] {
+  display: none;
+}
+
+.demo-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: rgba(26, 28, 38, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.demo-modal__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(
+    600px,
+    calc(100vw - 48px),
+    calc((100dvh - 48px) * 600 / 772)
+  );
+  max-width: 600px;
+  height: min(772px, calc(100dvh - 48px));
+  max-height: min(772px, calc(100dvh - 48px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: rgba(26, 28, 38, 0.8);
+  backdrop-filter: blur(57px);
+  -webkit-backdrop-filter: blur(57px);
+  color: #fff;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.demo-modal__intro {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 36px;
+  box-sizing: border-box;
+}
+
+.demo-modal__title {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 40px;
+  word-break: break-word;
+}
+
+.demo-modal__title-line {
+  display: inline;
+}
+
+.demo-modal__title-line--muted {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.demo-modal__form {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.demo-modal__row {
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.demo-modal__row--field {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 140px;
+  padding: 36px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.demo-modal__row--field:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.demo-modal__input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  outline: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-modal__input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.demo-modal__row--submit {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  height: 140px;
+  width: 100%;
+  margin: 0;
+  padding: 36px;
+  border: none;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #fff;
+  color: #1a1c26;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.demo-modal__row--submit:hover {
+  background: rgba(255, 255, 255, 0.94);
 }
 
 /* Footer (Figma Frame 2131330951 — 2573:9466) */

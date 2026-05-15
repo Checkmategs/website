@@ -118,45 +118,133 @@ function initBenefits() {
   if (!root) return;
 
   const scroller = root.querySelector("[data-benefits-scroller]");
-  const cards = [...root.querySelectorAll(".benefits__card")];
+  const track = scroller?.querySelector(".benefits__track");
   const prevBtn = root.querySelector("[data-benefits-prev]");
   const nextBtn = root.querySelector("[data-benefits-next]");
 
-  if (!scroller || !cards.length) return;
+  if (!scroller || !track) return;
 
-  const activeIndex = () => {
-    const anchor = scroller.scrollLeft + scroller.clientWidth * 0.15;
-    let index = 0;
-    let min = Infinity;
-    cards.forEach((card, i) => {
-      const dist = Math.abs(card.offsetLeft - anchor);
-      if (dist < min) {
-        min = dist;
-        index = i;
+  const duplicate = track.cloneNode(true);
+  duplicate.classList.add("benefits__track--duplicate");
+  duplicate.setAttribute("aria-hidden", "true");
+
+  const marqueeTrack = document.createElement("div");
+  marqueeTrack.className = "benefits__marquee-track";
+  track.replaceWith(marqueeTrack);
+  marqueeTrack.appendChild(track);
+  marqueeTrack.appendChild(duplicate);
+
+  const AUTO_SCROLL_PX_PER_SEC = 22;
+  const USER_SCROLL_PAUSE_MS = 2600;
+
+  const prefersReducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  /* Целые px scrollLeft в части движков «съедают» малые приращения — копим дробь */
+  let autoScrollFraction = 0;
+
+  let benefitCardHoverDepth = 0;
+  marqueeTrack.querySelectorAll(".benefits__card").forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+      benefitCardHoverDepth++;
+    });
+    card.addEventListener("mouseleave", () => {
+      benefitCardHoverDepth = Math.max(0, benefitCardHoverDepth - 1);
+    });
+  });
+
+  const normalizeLoopPosition = () => {
+    const loopW = track.offsetWidth;
+    if (loopW <= 0) return;
+
+    let left = scroller.scrollLeft;
+    while (left >= loopW) left -= loopW;
+    while (left < 0) left += loopW;
+
+    if (Math.abs(left - scroller.scrollLeft) > 0.5) {
+      scroller.scrollLeft = left;
+    }
+  };
+
+  let userInteractUntil = 0;
+
+  /* scroll часто всплывает асинхронно после programmatic scrollLeft — не использовать для паузы авто */
+  scroller.addEventListener("scroll", normalizeLoopPosition, { passive: true });
+
+  const pauseAutoFromUserGesture = () => {
+    userInteractUntil = performance.now() + USER_SCROLL_PAUSE_MS;
+  };
+
+  scroller.addEventListener(
+    "wheel",
+    (e) => {
+      /* Вертикальный скролл страницы над блоком не должен гасить автопрокрутку */
+      const ax = Math.abs(e.deltaX);
+      const ay = Math.abs(e.deltaY);
+      if (ax <= ay && ax < 8) return;
+      pauseAutoFromUserGesture();
+    },
+    { passive: true }
+  );
+  scroller.addEventListener("touchstart", pauseAutoFromUserGesture, { passive: true });
+
+  window.addEventListener("resize", normalizeLoopPosition);
+
+  const cardStepPx = () => {
+    const card = track.querySelector(".benefits__card");
+    if (!card) return Math.max(160, scroller.clientWidth * 0.25);
+
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  };
+
+  const scrollByCards = (dir) => {
+    scroller.scrollLeft += dir * cardStepPx();
+    normalizeLoopPosition();
+    pauseAutoFromUserGesture();
+  };
+
+  prevBtn?.addEventListener("click", () => scrollByCards(-1));
+  nextBtn?.addEventListener("click", () => scrollByCards(1));
+
+  scroller.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      scrollByCards(-1);
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      scrollByCards(1);
+    }
+  });
+
+  let lastTs = performance.now();
+
+  const tick = (now) => {
+    requestAnimationFrame(tick);
+
+    const hoverPaused = benefitCardHoverDepth > 0;
+    const userPaused = now < userInteractUntil;
+    const reducedMotion = prefersReducedMotionMq.matches;
+    const speedScale = reducedMotion ? 0.35 : 1;
+
+    if (!hoverPaused && !userPaused) {
+      const dt = Math.min(0.064, Math.max(0, (now - lastTs) / 1000));
+      lastTs = now;
+
+      autoScrollFraction += AUTO_SCROLL_PX_PER_SEC * speedScale * dt;
+      const pixels = Math.trunc(autoScrollFraction);
+      if (pixels !== 0) {
+        autoScrollFraction -= pixels;
+        scroller.scrollLeft += pixels;
+        normalizeLoopPosition();
       }
-    });
-    return index;
+    } else {
+      lastTs = now;
+      autoScrollFraction = 0;
+    }
   };
 
-  const goTo = (index) => {
-    cards[Math.max(0, Math.min(cards.length - 1, index))]?.scrollIntoView({
-      behavior: "smooth",
-      inline: "start",
-      block: "nearest",
-    });
-  };
-
-  const updateNav = () => {
-    const i = activeIndex();
-    if (prevBtn) prevBtn.disabled = i <= 0;
-    if (nextBtn) nextBtn.disabled = i >= cards.length - 1;
-  };
-
-  prevBtn?.addEventListener("click", () => goTo(activeIndex() - 1));
-  nextBtn?.addEventListener("click", () => goTo(activeIndex() + 1));
-  scroller.addEventListener("scroll", updateNav, { passive: true });
-  window.addEventListener("resize", updateNav);
-  updateNav();
+  normalizeLoopPosition();
+  requestAnimationFrame(tick);
 
   const videos = root.querySelectorAll(".benefits__card--media video");
   if (videos.length) {
@@ -171,7 +259,7 @@ function initBenefits() {
           }
         });
       },
-      { root: scroller, threshold: 0.4 }
+      { root: scroller, threshold: 0.35 }
     );
     videos.forEach((video) => io.observe(video));
   }
@@ -246,6 +334,59 @@ function initModulesSection() {
   }
 }
 
+function initDemoModal() {
+  const root = document.querySelector("[data-demo-modal]");
+  if (!root) return;
+
+  const backdrop = root.querySelector("[data-demo-modal-dismiss]");
+  const dialog = root.querySelector("[data-demo-modal-dialog]");
+  const openers = document.querySelectorAll("[data-demo-modal-open]");
+  const form = root.querySelector(".demo-modal__form");
+
+  if (!backdrop || !dialog) return;
+
+  let lastFocus = null;
+
+  const open = () => {
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    root.hidden = false;
+    root.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => {
+      const focusTarget =
+        dialog.querySelector(".demo-modal__input") || dialog.querySelector(".demo-modal__submit");
+      focusTarget?.focus({ preventScroll: true });
+    });
+  };
+
+  const close = () => {
+    root.hidden = true;
+    root.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lastFocus?.focus({ preventScroll: true });
+    lastFocus = null;
+  };
+
+  openers.forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      open();
+    });
+  });
+
+  backdrop.addEventListener("click", close);
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || root.hidden) return;
+    close();
+  });
+}
+
 const COOKIE_CONSENT_KEY = "b33-cookie-consent";
 
 function initCookieBanner() {
@@ -291,5 +432,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initWillemLoadingAnimation();
   initBenefits();
   initModulesSection();
+  initDemoModal();
   initCookieBanner();
 });

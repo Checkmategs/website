@@ -3,6 +3,7 @@
 
   <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>B33
     </title>
     <link rel='stylesheet' href='https://slater.app/10324/23333.css'>
@@ -17,7 +18,9 @@
   <header class="site-header" aria-label="Навигация по сайту">
     <div class="site-header__inner">
       <nav class="site-nav" aria-label="Основное меню">
-        <a href="#" class="site-nav__brand" aria-label="B33 — на главную">B33</a>
+        <div class="site-nav__brand-wrap">
+          <a href="#" class="site-nav__brand" aria-label="B33 — на главную">B33</a>
+        </div>
         <div class="site-nav__links">
           <a href="#product" class="site-nav__link">О продукте</a>
           <a href="#benefits" class="site-nav__link">Преимущества</a>
@@ -25,7 +28,7 @@
           <a href="#pricing" class="site-nav__link">Стоимость</a>
         </div>
       </nav>
-      <a href="#demo" class="site-header__cta">Получить демо-доступ</a>
+      <button type="button" class="site-header__cta" data-demo-modal-open>Получить демо-доступ</button>
     </div>
   </header>
   <!--------- Osmo [https://osmo.supply/] --------->
@@ -88,7 +91,7 @@
   </div>
 </section>
 
-<section class="service-section" aria-labelledby="service-section-title">
+<section class="service-section" id="product" aria-labelledby="service-section-title">
   <div class="service-section__inner">
     <div class="service-section__text">
       <p class="service-section__copy">
@@ -122,7 +125,7 @@
 <section class="benefits" id="benefits" data-benefits aria-labelledby="benefits-heading">
   <header class="benefits__head">
     <h2 class="benefits__title" id="benefits-heading">
-      <span class="benefits__title-strong">Преимущества </span>
+      <span class="benefits__title-strong">&gt;_ Преимущества </span>
       <span class="benefits__title-fade">продукта</span>
     </h2>
     <div class="benefits__nav">
@@ -134,7 +137,7 @@
       </button>
     </div>
   </header>
-  <div class="benefits__scroller" data-benefits-scroller tabindex="0">
+  <div class="benefits__scroller" data-benefits-scroller tabindex="0" aria-label="Карусель преимуществ — прокрутка колесом или стрелками">
     <div class="benefits__track">
       <article class="benefits__card benefits__card--606 benefits__card--media">
         <video class="benefits__media" src="./101.mp4" muted loop playsinline preload="metadata" aria-label="Интерфейс приложения на смартфоне"></video>
@@ -172,7 +175,7 @@
   </div>
 </section>
 
-<section id="modules" class="app-showcase-section" aria-label="Интерфейс приложения B33">
+<section id="app-showcase" class="app-showcase-section" aria-label="Интерфейс приложения B33">
   <div class="app-showcase-section__fill">
     <div class="app-showcase-section__track">
       <img
@@ -188,7 +191,7 @@
   </div>
 </section>
 
-<section class="modules-section" aria-labelledby="modules-section-title">
+<section class="modules-section" id="modules" aria-labelledby="modules-section-title">
   <header class="modules-section__header">
     <h2 class="modules-section__title" id="modules-section-title">
       <span class="modules-section__title-main">&gt;_ Модули </span>
@@ -278,7 +281,7 @@
 
 <section class="cta-cards-section" aria-label="Демо-доступ и документация">
   <div class="cta-cards-section__inner">
-    <a href="#pricing" class="cta-card cta-card--dark" id="demo">
+    <button type="button" class="cta-card cta-card--dark" id="demo" data-demo-modal-open>
       <span class="cta-card__icon" aria-hidden="true">
         <img src="./cta-icon-arrow-outward.svg" alt="" width="48" height="48">
       </span>
@@ -286,7 +289,7 @@
         <h3 class="cta-card__title">Получить демо-доступ</h3>
         <p class="cta-card__text">Откройте полный доступ ко всем инструментам и модулям системы, чтобы протестировать их на своих реальных задачах</p>
       </div>
-    </a>
+    </button>
     <a href="#" class="cta-card cta-card--light">
       <span class="cta-card__icon" aria-hidden="true">
         <img src="./cta-icon-download.svg" alt="" width="48" height="48">
@@ -324,6 +327,47 @@
     </div>
   </div>
 </footer>
+
+<div class="demo-modal" data-demo-modal hidden aria-hidden="true">
+  <button type="button" class="demo-modal__backdrop" data-demo-modal-dismiss aria-label="Закрыть"></button>
+  <div
+    class="demo-modal__dialog"
+    data-demo-modal-dialog
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-modal-title"
+  >
+    <div class="demo-modal__intro">
+      <p class="demo-modal__title" id="demo-modal-title">
+        <span class="demo-modal__title-line">Откройте полный доступ ко всем инструментам и модулям системы,&nbsp;</span>
+        <span class="demo-modal__title-line demo-modal__title-line--muted">чтобы протестировать их на своих реальных задачах</span>
+      </p>
+    </div>
+    <form class="demo-modal__form" action="#" method="post">
+      <div class="demo-modal__row demo-modal__row--field">
+        <input
+          class="demo-modal__input"
+          type="text"
+          name="name"
+          placeholder="Имя"
+          autocomplete="name"
+          aria-label="Имя"
+        />
+      </div>
+      <div class="demo-modal__row demo-modal__row--field">
+        <input
+          class="demo-modal__input"
+          type="text"
+          name="organization"
+          placeholder="Организация"
+          autocomplete="organization"
+          aria-label="Организация"
+        />
+      </div>
+      <button type="submit" class="demo-modal__row demo-modal__row--submit">Получить демо-доступ</button>
+    </form>
+  </div>
+</div>
 
 <aside
   class="cookie-banner"
