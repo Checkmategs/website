@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Willem Loading Animation - Osmo</title>
+    <link rel='stylesheet' href='https://slater.app/10324/23333.css'>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  </head>
+    
+  <body>
+  <!--------- Osmo [https://osmo.supply/] --------->
+<section class="willem-header is--loading is--hidden">
+  <div class="willem-loader">
+    <div class="willem__h1">
+      <div class="willem__h1-start">
+        <span class="willem__letter"></span>
+        <span class="willem__letter"></span>
+        <span class="willem__letter">B</span>
+      </div>
+      <div class="willem-loader__box">
+        <div class="willem-loader__box-inner">
+          <div class="willem__growing-image">
+            <div class="willem__growing-image-wrap">
+              <img class="willem__cover-image-extra is--1" src="./101.jpg" loading="lazy" alt="">
+              <img class="willem__cover-image-extra is--2" src="./102.jpg" loading="lazy" alt="">
+              <img class="willem__cover-image-extra is--3" src="./103.jpg" loading="lazy" alt="">
+              <img class="willem__cover-image" src="./101.jpg" loading="lazy" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div class="willem__h1-end">
+        <span class="willem__letter">3</span>
+        <span class="willem__letter">3</span>
+        <span class="willem__letter"></span></div>
+    </div>
+  </div>
+  <div class="willem-header__content">
+    <div class="willem-header__top">
+      <nav class="willen-nav">
+        <div class="willem-nav__start">
+          <a href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=willem-loading-animation" target="_blank" class="willem-nav__link">Девяносто один</a>
+        </div>
+        <div class="willem-nav__end">
+          <div class="willem-nav__links">
+            <a href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=willem-loading-animation" target="_blank" class="willem-nav__link">Projects,</a>
+            <a href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=willem-loading-animation" target="_blank" class="willem-nav__link">Services,</a>
+            <a href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=willem-loading-animation" target="_blank" class="willem-nav__link">Blog (13)</a>
+          </div>
+          <div class="willem-nav__cta">
+            <a href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=willem-loading-animation" target="_blank" class="willem-nav__link">Get in touch</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="willem-header__bottom">
+      <div class="willem__h1">
+        <span class="willem__letter-white">B</span>
+        <span class="willem__letter-white">3</span>
+        <span class="willem__letter-white">3</span>
+        <span class="willem__letter-white"></span>
+        <span class="willem__letter-white"></span>
+        <span class="willem__letter-white"> </span>
+        <span class="willem__letter-white is--space"></span>
+      </div>
+      <p class="osmo-credits__p">Rrce by <a href="https://www.osmo.supply?utm_source=codepen&utm_medium=pen&utm_campaign=willem-loading-animation" target="_blank" class="osmo-credits__p-a">Osmo</a>
+  </p>
+    </div>
+  </div>
+</section>
+
+<section class="service-section" aria-labelledby="service-section-title">
+  <div class="service-section__inner">
+    <div class="service-section__text">
+      <p class="service-section__copy">
+        Работа с территориально распределенными объектами требует высокого уровня координации и исключения «слепых зон» в деятельности персонала. Данное решение объединяет все этапы полевого сервиса в общую информационную базу, обеспечивая прозрачность операций в реальном времени. Гибкость архитектуры позволяет использовать систему в разных режимах: от прямого диспетчерского управления до полной автономности специалистов, которые могут самостоятельно формировать пул задач и приоритизировать выезды через мобильный интерфейс. Такой подход закрывает вопрос контроля на удаленных точках и систематизирует работу сотрудников вне офиса.
+        <br><br>
+        Программный комплекс не является жестким коробочным продуктом — он проходит индивидуальную сборку под конкретные бизнес-процессы, что гарантирует точное соответствие функционала требованиям заказчика и ускоряет процесс внедрения.
+        <br><br>
+        Мобильное приложение служит основным инструментом навигации и отчетности для персонала: используя карты и дашборды, специалисты оптимизируют логистику и минимизируют простои. Качество исполнения при этом подтверждается встроенными протоколами фиксации — использование фото- и видеоматериалов в отчетах исключает искажение данных и позволяет видеть реальное состояние дел на объекте без личного присутствия проверяющих.
+      </p>
+      <p class="service-section__copy">
+        Аналитическая составляющая системы превращает разрозненные выезды в структурированный поток данных. Автоматический сбор статистики позволяет выявлять неочевидные потери ресурсов, анализировать эффективность каждой штатной единицы и получать сводную отчетность без ручной обработки. В итоге компания получает контролируемый и измеримый процесс сервисного обслуживания, где ключевые показатели эффективности подтверждены документально и доступны для анализа в любой момент.
+      </p>
+    </div>
+    <div class="service-section__aside">
+      <h2 class="service-section__title" id="service-section-title">
+        <span class="service-section__title-main">Цифровой сервис автоматизации<br>работы </span>
+        <span class="service-section__title-muted">выездных специалистов</span>
+      </h2>
+      <div class="service-section__decor">
+        <div class="service-section__banner service-section__banner--sphere">
+          <img src="./service-banner-1.png" alt="" loading="lazy" width="197" height="200">
+        </div>
+        <div class="service-section__banner service-section__banner--grid">
+          <img src="./service-banner-2.png" alt="" loading="lazy" width="208" height="224">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
